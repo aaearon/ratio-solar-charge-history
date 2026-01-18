@@ -148,3 +148,31 @@ class TestChargingSession:
         )
         sessions = {session1, session2, session3}
         assert len(sessions) == 2
+
+    def test_total_minutes(self):
+        """Test total_minutes property."""
+        session = ChargingSession(
+            date="2025-01-14",
+            license_plate="ABC123",
+            start_time="23:00",
+            end_time="07:40",
+            duration_hours=8,
+            duration_minutes=40,
+            kwh=8.4,
+            source_file="screenshot1.png",
+        )
+        assert session.total_minutes == 520  # 8*60 + 40
+
+    def test_duration_formatted(self):
+        """Test duration_formatted property."""
+        session = ChargingSession(
+            date="2025-01-14",
+            license_plate="ABC123",
+            start_time="23:00",
+            end_time="07:40",
+            duration_hours=8,
+            duration_minutes=40,
+            kwh=8.4,
+            source_file="screenshot1.png",
+        )
+        assert session.duration_formatted == "8h 40m"

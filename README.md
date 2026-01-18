@@ -9,7 +9,7 @@ A Python CLI tool to extract EV charging session data from Ratio Charger app scr
 - Regex parsing for dates, times, durations, kWh, and license plates
 - Automatic deduplication of overlapping screenshots
 - Parallel processing with configurable workers
-- CSV export sorted by date
+- Multiple output formats: CSV, Markdown (LLM-friendly), JSON
 
 ## Requirements
 
@@ -31,14 +31,20 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-# Basic usage
+# Basic usage (CSV output)
 python ratio_extractor.py ./screenshots ./charging_sessions.csv
 
-# With verbose output
-python ratio_extractor.py ./screenshots ./output.csv -v
+# Markdown output (recommended for LLM analysis)
+python ratio_extractor.py ./screenshots ./charging_sessions.md
 
-# Limit parallel workers
-python ratio_extractor.py ./screenshots ./output.csv -j 4
+# JSON output
+python ratio_extractor.py ./screenshots ./charging_sessions.json
+
+# Override format detection
+python ratio_extractor.py ./screenshots ./output.txt --format markdown
+
+# Limit parallel workers (leave 2 cores free)
+python ratio_extractor.py ./screenshots ./output.md -j 14
 ```
 
 ### CLI Arguments
@@ -46,24 +52,46 @@ python ratio_extractor.py ./screenshots ./output.csv -j 4
 | Argument | Description |
 |----------|-------------|
 | `input_dir` | Directory containing screenshot images |
-| `output_file` | Output CSV file path (default: charging_sessions.csv) |
+| `output_file` | Output file path (format auto-detected from extension) |
+| `-f, --format` | Output format: `csv`, `markdown`, `json` (default: auto-detect) |
 | `-v, --verbose` | Enable verbose/debug output |
 | `-j, --jobs` | Number of parallel workers (default: CPU count) |
 
-## Output Format
+## Output Formats
 
-The CSV output contains:
+### Markdown (recommended for LLMs)
 
-| Column | Description |
-|--------|-------------|
-| date | ISO date (YYYY-MM-DD) |
-| license_plate | Vehicle license plate or empty |
-| start_time | Session start time (HH:MM) |
-| end_time | Session end time (HH:MM) |
-| duration_hours | Duration hours component |
-| duration_minutes | Duration minutes component |
-| kwh | Energy consumed |
-| source_file | Source screenshot filename |
+Includes summary statistics and a clean table format:
+
+```markdown
+## Charging Summary
+- Period: 2024-09-15 to 2025-01-14
+- Sessions: 42
+- Total: 287.4 kWh
+- Average: 6.8 kWh/session
+
+## Sessions
+| Date | Start | End | Duration | kWh |
+|------|-------|-----|----------|-----|
+| 2025-01-14 | 23:00 | 07:40 | 8h 40m | 8.4 |
+```
+
+### JSON
+
+Structured format with summary and pre-computed duration:
+
+```json
+{
+  "summary": { "count": 42, "total_kwh": 287.4, ... },
+  "sessions": [
+    { "date": "2025-01-14", "duration_minutes": 520, "kwh": 8.4, ... }
+  ]
+}
+```
+
+### CSV
+
+Traditional tabular format with all fields including source file for traceability.
 
 ## Architecture
 
@@ -76,7 +104,7 @@ ratio_extractor/
 ├── ocr.py              # Tesseract OCR wrapper
 ├── parser.py           # Regex parsing for fields
 ├── models.py           # ChargingSession dataclass
-└── exporter.py         # CSV export with deduplication
+└── exporter.py         # Multi-format export (CSV, Markdown, JSON)
 ```
 
 ## Running Tests

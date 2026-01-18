@@ -13,7 +13,7 @@ from ratio_extractor.card_detector import detect_cards, crop_card
 from ratio_extractor.ocr import ocr_card
 from ratio_extractor.parser import parse_card_text
 from ratio_extractor.models import ChargingSession
-from ratio_extractor.exporter import deduplicate, to_csv
+from ratio_extractor.exporter import deduplicate, export
 
 
 # Configure logging
@@ -75,6 +75,25 @@ def process_image(image_path: Path) -> List[ChargingSession]:
     return sessions
 
 
+def detect_format(output_path: Path) -> str:
+    """Detect output format from file extension.
+
+    Args:
+        output_path: Path to output file
+
+    Returns:
+        Format string ('csv', 'markdown', or 'json')
+    """
+    ext = output_path.suffix.lower()
+    format_map = {
+        ".csv": "csv",
+        ".md": "markdown",
+        ".markdown": "markdown",
+        ".json": "json",
+    }
+    return format_map.get(ext, "csv")
+
+
 def find_images(input_dir: Path) -> List[Path]:
     """Find all image files in a directory.
 
@@ -115,7 +134,14 @@ def main(args: Optional[List[str]] = None) -> int:
         type=Path,
         nargs="?",
         default=Path("charging_sessions.csv"),
-        help="Output CSV file path (default: charging_sessions.csv)"
+        help="Output file path (default: charging_sessions.csv). "
+             "Format auto-detected from extension: .csv, .md, .json"
+    )
+    parser.add_argument(
+        "-f", "--format",
+        choices=["csv", "markdown", "json"],
+        default=None,
+        help="Output format (default: auto-detect from extension)"
     )
     parser.add_argument(
         "-v", "--verbose",
@@ -136,6 +162,7 @@ def main(args: Optional[List[str]] = None) -> int:
 
     input_dir = parsed_args.input_dir
     output_file = parsed_args.output_file
+    output_format = parsed_args.format or detect_format(output_file)
     num_workers = parsed_args.jobs or os.cpu_count() or 1
 
     # Validate input directory
@@ -179,17 +206,17 @@ def main(args: Optional[List[str]] = None) -> int:
     unique_sessions = deduplicate(all_sessions)
     duplicates_removed = original_count - len(unique_sessions)
 
-    # Export to CSV
-    to_csv(unique_sessions, str(output_file))
+    # Export
+    export(unique_sessions, str(output_file), output_format)
 
     # Summary
     logger.info("=" * 50)
-    logger.info(f"Processing complete!")
+    logger.info("Processing complete!")
     logger.info(f"  Images processed: {len(images)}")
     logger.info(f"  Total records extracted: {original_count}")
     logger.info(f"  Duplicates removed: {duplicates_removed}")
     logger.info(f"  Unique records saved: {len(unique_sessions)}")
-    logger.info(f"  Output file: {output_file}")
+    logger.info(f"  Output: {output_file} ({output_format})")
 
     return 0
 

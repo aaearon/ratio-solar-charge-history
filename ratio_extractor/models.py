@@ -40,3 +40,13 @@ class ChargingSession:
             and self.start_time == other.start_time
             and self.kwh == other.kwh
         )
+
+    @property
+    def total_minutes(self) -> int:
+        """Total duration in minutes."""
+        return self.duration_hours * 60 + self.duration_minutes
+
+    @property
+    def duration_formatted(self) -> str:
+        """Human-readable duration string."""
+        return f"{self.duration_hours}h {self.duration_minutes}m"
