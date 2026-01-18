@@ -17,7 +17,7 @@ Each charging session card contains these fields:
 | Field | Label | Example Value | Notes |
 |-------|-------|---------------|-------|
 | Date | `DATE` | `JAN 14, 2025` | Month abbreviated, day, 4-digit year |
-| License | `LICENSE` | `Z337HG` or `-` | License plate or dash if empty |
+| License | `LICENSE` | `ABC123` or `-` | License plate or dash if empty |
 | Time | `TIME` | `23:00-07:40` | Start-end time in 24h format |
 | Duration | `DURATION` | `8h 40m` | Hours and minutes |
 | Energy | (right side) | `8,4 kWh` | European decimal format (comma) |
@@ -34,7 +34,7 @@ Each charging session card contains these fields:
 
 ```csv
 date,license,start_time,end_time,duration_hours,duration_minutes,kwh,source_file
-2025-01-14,Z337HG,23:00,07:40,8,40,8.4,IMG_2479.PNG
+2025-01-14,ABC123,23:00,07:40,8,40,8.4,IMG_2479.PNG
 2025-01-14,,03:00,07:39,4,39,8.0,IMG_2479.PNG
 ```
 
@@ -135,4 +135,4 @@ After processing, print:
 Test with the provided 8 sample screenshots. Expected records:
 - ~40 charging sessions total (5 per screenshot)
 - Date range: Sep 2024 - Jan 2025
-- Mix of sessions with license plate (Z337HG) and without (-)
+- Mix of sessions with license plate (ABC123) and without (-)

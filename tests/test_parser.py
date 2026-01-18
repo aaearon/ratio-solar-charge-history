@@ -128,8 +128,8 @@ class TestParseLicense:
 
     def test_parse_license_after_date(self):
         """Test parsing license plate after date."""
-        text = "SEP 30, 2024 Z337HG"
-        assert parse_license(text) == "Z337HG"
+        text = "SEP 30, 2024 ABC123"
+        assert parse_license(text) == "ABC123"
 
     def test_parse_license_dash(self):
         """Test parsing license placeholder dash."""
@@ -147,8 +147,8 @@ class TestParseLicense:
 
     def test_parse_license_with_value_in_card(self):
         """Test parsing license with value from card OCR text."""
-        text = "DATE LICENSE\nSEP 30, 2024 Z337HG\n9,6 kWh"
-        assert parse_license(text) == "Z337HG"
+        text = "DATE LICENSE\nSEP 30, 2024 ABC123\n9,6 kWh"
+        assert parse_license(text) == "ABC123"
 
 
 class TestParseCardText:
@@ -157,7 +157,7 @@ class TestParseCardText:
     def test_parse_card_text_complete(self):
         """Test parsing complete card text from actual OCR."""
         text = """DATE LICENSE
-SEP 30, 2024 Z337HG
+SEP 30, 2024 ABC123
 9,6 kWh
 TIME DURATION
 18:53-13:42 18h 49m"""
@@ -169,7 +169,7 @@ TIME DURATION
         assert session.duration_hours == 18
         assert session.duration_minutes == 49
         assert session.kwh == 9.6
-        assert session.license_plate == "Z337HG"
+        assert session.license_plate == "ABC123"
         assert session.source_file == "test.png"
 
     def test_parse_card_text_no_license(self):
@@ -195,7 +195,7 @@ JAN 14, 2025 -
     def test_parse_card_text_ocr_noise(self):
         """Test parsing card with OCR noise."""
         text = """DATE LICENSE
-JAN 14, 2025 Z337HG
+JAN 14, 2025 ABC123
 8,4 kWh
 TIME DURATION
 23:00-07:40 8h 40m

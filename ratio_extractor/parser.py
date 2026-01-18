@@ -18,7 +18,7 @@ DATE_PATTERN = re.compile(r"([A-Z]{3})\s+(\d{1,2}),?\s+(\d{4})", re.IGNORECASE)
 TIME_PATTERN = re.compile(r"(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})")
 DURATION_PATTERN = re.compile(r"(\d+)h\s*(\d+)m")
 KWH_PATTERN = re.compile(r"(\d+)[,.](\d+)\s*kWh", re.IGNORECASE)
-# License plate appears after the date on the same line, e.g., "OCT 08, 2024 -" or "SEP 30, 2024 Z337HG"
+# License plate appears after the date on the same line, e.g., "OCT 08, 2024 -" or "SEP 30, 2024 ABC123"
 LICENSE_PATTERN = re.compile(
     r"([A-Z]{3})\s+\d{1,2},?\s+\d{4}\s+([A-Z0-9]{4,}|-)",
     re.IGNORECASE
@@ -102,7 +102,7 @@ def parse_license(text: str) -> str:
     """Parse license plate from text.
 
     License plate appears after the date on the same line,
-    e.g., "OCT 08, 2024 Z337HG" or "OCT 08, 2024 -"
+    e.g., "OCT 08, 2024 ABC123" or "OCT 08, 2024 -"
 
     Args:
         text: Text containing date and license plate

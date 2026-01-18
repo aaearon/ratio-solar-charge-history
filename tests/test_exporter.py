@@ -15,7 +15,7 @@ def sample_sessions():
     return [
         ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -25,7 +25,7 @@ def sample_sessions():
         ),
         ChargingSession(
             date="2025-01-13",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="22:00",
             end_time="06:30",
             duration_hours=8,
@@ -51,7 +51,7 @@ def sessions_with_duplicates(sample_sessions):
     """Create sessions including duplicates."""
     duplicate = ChargingSession(
         date="2025-01-14",
-        license_plate="Z337HG",
+        license_plate="ABC123",
         start_time="23:00",
         end_time="07:40",
         duration_hours=8,

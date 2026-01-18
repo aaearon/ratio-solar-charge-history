@@ -11,7 +11,7 @@ class TestChargingSession:
         """Test creating a charging session with all fields."""
         session = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -20,7 +20,7 @@ class TestChargingSession:
             source_file="screenshot1.png",
         )
         assert session.date == "2025-01-14"
-        assert session.license_plate == "Z337HG"
+        assert session.license_plate == "ABC123"
         assert session.start_time == "23:00"
         assert session.end_time == "07:40"
         assert session.duration_hours == 8
@@ -46,7 +46,7 @@ class TestChargingSession:
         """Test that identical sessions have the same hash."""
         session1 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -56,7 +56,7 @@ class TestChargingSession:
         )
         session2 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -70,7 +70,7 @@ class TestChargingSession:
         """Test that different sessions have different hashes."""
         session1 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -80,7 +80,7 @@ class TestChargingSession:
         )
         session2 = ChargingSession(
             date="2025-01-15",  # Different date
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -94,7 +94,7 @@ class TestChargingSession:
         """Test that identical sessions are equal."""
         session1 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -104,7 +104,7 @@ class TestChargingSession:
         )
         session2 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -118,7 +118,7 @@ class TestChargingSession:
         """Test that sessions can be deduplicated using a set."""
         session1 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -128,7 +128,7 @@ class TestChargingSession:
         )
         session2 = ChargingSession(
             date="2025-01-14",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="23:00",
             end_time="07:40",
             duration_hours=8,
@@ -138,7 +138,7 @@ class TestChargingSession:
         )
         session3 = ChargingSession(
             date="2025-01-15",
-            license_plate="Z337HG",
+            license_plate="ABC123",
             start_time="22:00",
             end_time="06:40",
             duration_hours=8,
